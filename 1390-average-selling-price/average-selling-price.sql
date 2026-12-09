@@ -1,6 +1,9 @@
 # Write your MySQL query statement below
 
-# Use SUM() for p.price * us.units, because only with aggregate function it can row-looping
+/*
+SUM() for p.price * us.units: Only with aggregate function it can row-looping
+LEFT JOIN & IFNULL(): Turn null value (if products from LEFT table didn't have sold) to 0 which will be shown
+*/
 
 SELECT p.product_id , IFNULL(ROUND(SUM(p.price * us.units) / SUM(us.units), 2), 0) AS average_price
 FROM Prices p
